@@ -43,6 +43,14 @@ os.makedirs(FRONTEND_DIR, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 app.mount("/frontend", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
 
+@app.on_event("startup")
+def startup_event():
+    try:
+        from seed_data import seed_database
+        seed_database()
+    except Exception as e:
+        print(f"Startup database seed notice: {e}")
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "message": "AI Resume Screening API Server is Running"}
