@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile Detail | TalentAI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-brain text-white"></i>
+                </div>
+                <span>TalentAI</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a href="candidates.html" class="btn btn-outline-custom btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Back to Leaderboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container p-4" style="max-width: 900px;">
+        <div id="profileContainer" class="glass-card p-4 p-md-5">
+            <div class="text-center py-5">
+                <span class="spinner-border spinner-border-sm me-2"></span> Loading profile information...
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuth();
+            const urlParams = new URLSearchParams(window.location.search);
+            const candId = urlParams.get('id');
+
+            if (!candId) {
+                window.location.href = 'candidates.html';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/candidates/${candId}`);
+                if (!res.ok) throw new Error("Candidate profile not found");
+                const data = await res.json();
+
+                const container = document.getElementById('profileContainer');
+                const scr = data.screening || {};
+                const skillsHtml = (data.skills || []).map(s => `<span class="skill-tag fs-6">${s}</span>`).join(' ');
+
+                container.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+                        <div>
+                            <h2 class="fw-bold text-white mb-1">${data.name || 'Candidate'}</h2>
+                            <p class="text-muted mb-0"><i class="fa-solid fa-graduation-cap me-1"></i> ${data.education || 'Degree'} | <i class="fa-solid fa-user-clock me-1"></i> ${data.experience_years} Years Experience</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="mb-2">${getScoreBadgeHtml(data.score)}</div>
+                            <span class="badge bg-warning text-dark font-monospace fs-6">Global Rank #${data.rank}</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-12 col-md-6">
+                            <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-address-card text-primary me-2"></i>Contact Details</h5>
+                            <p class="mb-2"><strong class="text-muted">Email:</strong> <span class="text-white">${data.email || 'N/A'}</span></p>
+                            <p class="mb-2"><strong class="text-muted">Phone:</strong> <span class="text-white">${data.phone || 'N/A'}</span></p>
+                            <p class="mb-2"><strong class="text-muted">GitHub:</strong> ${data.github ? `<a href="${data.github}" target="_blank" class="text-info">${data.github}</a>` : 'N/A'}</p>
+                            <p class="mb-2"><strong class="text-muted">LinkedIn:</strong> ${data.linkedin ? `<a href="${data.linkedin}" target="_blank" class="text-info">${data.linkedin}</a>` : 'N/A'}</p>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-robot text-info me-2"></i>AI Assessment Summary</h5>
+                            <div class="p-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 text-info">
+                                ${scr.recommendation || 'Evaluated for job position fit.'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-code text-warning me-2"></i>Technical Skills</h5>
+                        <div>${skillsHtml || 'General Skills'}</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-chart-pie text-success me-2"></i>Score Breakdown</h5>
+                        <div class="row g-3 text-center">
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Skills Match: <strong class="text-primary fs-5">${scr.skills_score || 0}/40</strong></div></div>
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Experience Match: <strong class="text-info fs-5">${scr.experience_score || 0}/25</strong></div></div>
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Education: <strong class="text-warning fs-5">${scr.education_score || 0}/15</strong></div></div>
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Projects: <strong class="text-success fs-5">${scr.projects_score || 0}/10</strong></div></div>
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Certifications: <strong class="text-secondary fs-5">${scr.certs_score || 0}/10</strong></div></div>
+                            <div class="col-6 col-md-4"><div class="p-3 glass-card">Semantic AI Match: <strong class="text-danger fs-5">${scr.matching_score || 0}%</strong></div></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+                        <a href="${API_BASE}/reports/${data.id}" target="_blank" class="btn btn-primary-custom">
+                            <i class="fa-solid fa-file-pdf me-2"></i> Download Full Evaluation PDF Report
+                        </a>
+                        <a href="candidates.html" class="btn btn-outline-custom">Return to Leaderboard</a>
+                    </div>
+                `;
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        });
+    </script>
+</body>
+</html>

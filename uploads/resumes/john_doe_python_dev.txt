@@ -1,0 +1,30 @@
+John Doe
+Senior Python Developer
+Email: john.doe@email.com | Phone: (555) 234-5678
+LinkedIn: https://linkedin.com/in/johndoe-dev | GitHub: https://github.com/johndoe
+
+SUMMARY
+Senior Python Developer with 5 years of hands-on experience building enterprise REST APIs, microservices, and AI-driven applications. Proficient in FastAPI, Django, PostgreSQL, Docker, and Scikit-Learn.
+
+TECHNICAL SKILLS
+Languages: Python, SQL, JavaScript, HTML, CSS
+Frameworks: FastAPI, Django, Flask, PyTorch, Scikit-Learn, Pandas, NumPy
+Databases & Cloud: PostgreSQL, SQLite, Redis, Docker, AWS, Git, CI/CD
+
+EXPERIENCE
+Senior Software Engineer - Tech Corp (2021 - Present)
+- Architected high-performance backend microservices using FastAPI and SQLAlchemy handling 2M requests/day.
+- Integrated Sentence Transformers and spaCy for intelligent NLP document search.
+- Deployed Docker containers on AWS EC2 with Automated CI/CD pipelines.
+
+Python Developer - Data Systems Inc (2019 - 2021)
+- Developed RESTful APIs with Django & PostgreSQL.
+- Optimized database queries, reducing response times by 35%.
+
+EDUCATION
+Master of Science in Computer Science (MS CS) - State University (2019)
+B.E. Computer Science & Engineering (2017)
+
+PROJECTS & CERTIFICATIONS
+- AI Resume Parser & Ranking Engine (Python, FastAPI, SpaCy)
+- AWS Certified Solutions Architect - Associate

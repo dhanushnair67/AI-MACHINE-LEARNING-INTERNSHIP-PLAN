@@ -1,0 +1,25 @@
+Rahul Sharma
+Full Stack React & Node Developer
+Email: rahul.sharma@techmail.com | Phone: 9876543210
+LinkedIn: https://linkedin.com/in/rahul-sharma-dev | GitHub: https://github.com/rahulsharma
+
+PROFILE
+Passionate Full Stack Developer with 3.5 years of experience creating responsive web applications using React.js, Node.js, Express, MongoDB, and TailwindCSS.
+
+SKILLS
+Frontend: React, React.js, Redux, JavaScript, TypeScript, HTML, CSS, TailwindCSS, Bootstrap
+Backend: Node.js, Express, Python, REST API, GraphQL
+Databases & Tools: MongoDB, PostgreSQL, Git, Docker, AWS
+
+EXPERIENCE
+Full Stack Developer - Innovate Solutions (2021 - Present)
+- Built interactive single-page web applications using React.js and Redux.
+- Designed secure REST APIs with Node.js and MongoDB.
+- Configured Git actions for continuous integration.
+
+EDUCATION
+B.Tech in Information Technology - National Institute of Technology (2020)
+
+PROJECTS
+- E-Commerce Web Application (React, Node.js, MongoDB)
+- Real-Time Chat System (WebSockets, Express, React)

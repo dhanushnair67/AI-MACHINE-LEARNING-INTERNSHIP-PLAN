@@ -1,0 +1,19 @@
+Ankit Verma
+Machine Learning & Data Science Engineer
+Email: ankit.verma@ai-lab.io | Phone: 9123456780
+GitHub: https://github.com/ankitverma-ai
+
+SUMMARY
+Data Scientist & AI Engineer with 4 years of experience building Machine Learning models, NLP pipelines, and computer vision systems.
+
+SKILLS
+AI/ML: Python, TensorFlow, PyTorch, Scikit-Learn, SpaCy, NLTK, OpenCV, Transformers, LLMs
+Data & Backend: Pandas, NumPy, SQL, FastAPI, PostgreSQL, Git, Docker, Linux
+
+EXPERIENCE
+AI Researcher & ML Engineer - Neural Analytics (2020 - Present)
+- Trained BERT and Transformer models for text classification and sentiment analysis.
+- Deployed machine learning models via FastAPI REST services.
+
+EDUCATION
+B.E. Computer Science - City Engineering College (2020)

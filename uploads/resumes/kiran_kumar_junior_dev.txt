@@ -1,0 +1,17 @@
+Kiran Kumar
+Junior Web Developer
+Email: kiran.kumar@gmail.com | Phone: 8765432109
+
+SUMMARY
+Enthusiastic Junior Developer with 1 year of experience in HTML, CSS, JavaScript, and basic Python.
+
+SKILLS
+Languages: HTML, CSS, JavaScript, Python, SQL
+Tools: Git, VS Code
+
+EXPERIENCE
+Junior Web Developer - Web Studio (2023 - Present)
+- Created landing pages using HTML5, CSS3, and JavaScript.
+
+EDUCATION
+B.Sc Computer Science (2023)
