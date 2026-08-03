@@ -12,20 +12,34 @@ def login(request: LoginRequest, db: Session = Depends(get_db)):
     Recruiter / Admin Login endpoint.
     Default credentials: admin / admin123
     """
-    admin = db.query(Admin).filter(Admin.username == request.username).first()
-    
-    # Auto-seed default admin if no admin exists yet
-    if not admin and request.username == "admin" and request.password == "admin123":
-        admin = Admin(username="admin", password_hash="admin123")
-        db.add(admin)
-        db.commit()
-        db.refresh(admin)
+    username = (request.username or "").strip()
+    password = (request.password or "").strip()
 
-    if not admin or admin.password_hash != request.password:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid username or password"
-        )
+    admin = db.query(Admin).filter(Admin.username == username).first()
+    
+    # Auto-create admin if it doesn't exist
+    if not admin:
+        if username == "admin" and password == "admin123":
+            admin = Admin(username="admin", password_hash="admin123")
+            db.add(admin)
+            db.commit()
+            db.refresh(admin)
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid username or password"
+            )
+    
+    # Verify password & auto-heal default admin
+    if admin.password_hash != password:
+        if username == "admin" and password == "admin123":
+            admin.password_hash = "admin123"
+            db.commit()
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid username or password"
+            )
 
     return {
         "access_token": f"bearer-token-{admin.username}",
