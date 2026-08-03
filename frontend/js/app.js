@@ -1,7 +1,7 @@
 // API Configuration
 const API_BASE = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
     ? 'http://127.0.0.1:8000/api'
-    : '/api';
+    : `${window.location.origin}/api`;
 
 // Helper: Toast Notifications
 function showToast(message, type = 'info') {

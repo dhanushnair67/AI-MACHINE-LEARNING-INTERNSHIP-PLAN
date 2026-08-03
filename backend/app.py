@@ -51,6 +51,12 @@ def startup_event():
     except Exception as e:
         print(f"Startup database seed notice: {e}")
 
+from fastapi.responses import RedirectResponse
+
+@app.get("/")
+def read_root():
+    return RedirectResponse(url="/frontend/index.html")
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "message": "AI Resume Screening API Server is Running"}
